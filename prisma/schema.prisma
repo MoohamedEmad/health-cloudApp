@@ -15,52 +15,51 @@ model User {
   role          String       @default("USER") // "ADMIN", "DOCTOR", "PATIENT", "USER"
   phone         String?
   avatar        String?
-  isActive      Boolean      @default(true) @map("is_active")
-  createdAt     DateTime     @default(now()) @map("created_at")
-  @@map("users")
+  isActive      Boolean      @default(true) 
+  createdAt     DateTime     @default(now())
+  
 }
-// جدول التخصصات تاعت الاطباء
+//  لجعله ياخد نصوص طويلة db textجدول التخصصات تاعت الاطباء ,نستخدم ال 
 model Specialization {
   id          Int      @id @default(autoincrement())
   name        String   @unique
   description String?  @db.Text
-  createdAt   DateTime @default(now()) @map("created_at")
+  createdAt   DateTime @default(now()) 
 
-  @@map("specializations")
+  
 }
 // جدول الدكاترة 
 model Doctor {
   id               Int      @id @default(autoincrement())
   userId           Int      @unique @map("user_id")
-  specializationId Int      @map("specialization_id")
+  specializationId Int      
   bio              String?  @db.Text
-  experienceYears  Int      @default(0) @map("experience_years")
-  consultationFee  Decimal  @default(0.00) @map("consultation_fee") @db.Decimal(10, 2)
-  createdAt        DateTime @default(now()) @map("created_at")
+  experienceYears  Int      @default(0) 
+  consultationFee  Decimal  @default(0.00)  @db.Decimal(10, 2)
+  createdAt        DateTime @default(now()) 
 
-  @@map("doctors")
+  
   }
   //جدول المواعيد 
   model Appointment {
   id              Int      @id @default(autoincrement())
-  patientId       Int      @map("patient_id")
-  doctorId        Int      @map("doctor_id")
-  appointmentDate DateTime @map("appointment_date")
+  patientId       Int   
+  doctorId        Int    
+  appointmentDate DateTime
   status          String   @default("PENDING")
   notes           String?  @db.Text
-  createdAt       DateTime @default(now()) @map("created_at")
+  createdAt       DateTime @default(now()) 
 
-  @@map("appointments")
+
 }
 //جدول الروشتات 
 model Prescription {
   id            Int      @id @default(autoincrement())
-  appointmentId Int      @unique @map("appointment_id")
-  doctorId      Int      @map("doctor_id")
+  appointmentId Int      @unique
+  doctorId      Int      
   diagnosis     String   @db.Text
   medications   String   @db.Text
   instructions  String?  @db.Text
-  createdAt     DateTime @default(now()) @map("created_at")
+  createdAt     DateTime @default(now())
 
-  @@map("prescriptions")
 }
