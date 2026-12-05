@@ -1,0 +1,25 @@
+﻿{
+    "version":  "0.1.0",
+    "name":  "health-cloud-app",
+    "scripts":  {
+                    "lint":  "next lint",
+                    "build":  "next build",
+                    "dev":  "next dev",
+                    "start":  "next start"
+                },
+    "devDependencies":  {
+                            "typescript":  "latest",
+                            "@types/react":  "latest",
+                            "prisma":  "^5.0.0",
+                            "@types/node":  "latest",
+                            "@types/react-dom":  "latest"
+                        },
+    "dependencies":  {
+                         "@prisma/client":  "^5.0.0",
+                         "react-dom":  "latest",
+                         "react":  "latest",
+                         "mongoose":  "^8.0.0",
+                         "next":  "latest"
+                     },
+    "private":  true
+}
