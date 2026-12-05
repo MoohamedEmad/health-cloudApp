@@ -1,4 +1,4 @@
-﻿datasource db {
+datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
@@ -6,11 +6,61 @@
 generator client {
   provider = "prisma-client-js"
 }
-
+// جدول المستخدمين ككل سواء اطباء او مرضى او ادمين
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String?
-  role      String   @default("USER")
-  createdAt DateTime @default(now())
+  id            Int          @id @default(autoincrement())
+  name          String
+  email         String       @unique
+  password      String
+  role          String       @default("USER") // "ADMIN", "DOCTOR", "PATIENT", "USER"
+  phone         String?
+  avatar        String?
+  isActive      Boolean      @default(true) @map("is_active")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  @@map("users")
+}
+// جدول التخصصات تاعت الاطباء
+model Specialization {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("specializations")
+}
+// جدول الدكاترة 
+model Doctor {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique @map("user_id")
+  specializationId Int      @map("specialization_id")
+  bio              String?  @db.Text
+  experienceYears  Int      @default(0) @map("experience_years")
+  consultationFee  Decimal  @default(0.00) @map("consultation_fee") @db.Decimal(10, 2)
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("doctors")
+  }
+  //جدول المواعيد 
+  model Appointment {
+  id              Int      @id @default(autoincrement())
+  patientId       Int      @map("patient_id")
+  doctorId        Int      @map("doctor_id")
+  appointmentDate DateTime @map("appointment_date")
+  status          String   @default("PENDING")
+  notes           String?  @db.Text
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("appointments")
+}
+//جدول الروشتات 
+model Prescription {
+  id            Int      @id @default(autoincrement())
+  appointmentId Int      @unique @map("appointment_id")
+  doctorId      Int      @map("doctor_id")
+  diagnosis     String   @db.Text
+  medications   String   @db.Text
+  instructions  String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("prescriptions")
 }
