@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
-// CRUDE انشاء الكائن الجاهو لتعامل مع الداتا بيز وعمل 
+// CRUDE انشاء الكائن الجاهز لتعامل مع الداتا بيز وعمل 
 const prisma = new PrismaClient();
 
 export async function POST(request: Request) {
@@ -22,20 +22,35 @@ export async function POST(request: Request) {
     }
 
     // اذا نجح تسجيل الدخول يرجع بيانات المستخدم الي دخل ايميله مع الدور تاعه
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
-      user: {
+        user: {
         id: user.id,
         name: user.name,
         email: user.email,
-        role: user.role, // هنا يتم تحديد الدور لتوجيه المستخدم لاحقاً
+        role: user.role,
       },
     });
+   //CSRF
+    response.cookies.set(
+      "session_user",
+      JSON.stringify({ id: user.id, role: user.role }),
+      {
+        httpOnly: true,// بنمنع الحقن عن طريق كود جافا سكريبت
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",//نمنع ارسال طلبات من متصفح اخر خارجي نيابة عني
+        path: "/",
+        maxAge: 60 * 60 * 24,//مدة الجلسة والي هيا يوم كامل
+      }
+    );
+
+    return response;
   } catch (error: any) {
-    console.error("EXACT LOGIN ERROR:", error); // اطبع الخطأ الحقيقي هنا
+    console.error("EXACT LOGIN ERROR:", error);
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
     );
   }
+  
 }

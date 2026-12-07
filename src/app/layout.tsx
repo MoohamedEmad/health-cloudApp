@@ -16,3 +16,6 @@ export default function RootLayout({
     </html>
   );
 }
+//لمنع العودة لصفحة المخزنة بلكاش عند الجوع للوراء في المتصفح بعد تسجيل الدخول 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

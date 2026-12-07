@@ -5,11 +5,18 @@ import { useRouter } from "next/navigation";
 
 export default function AdminDashboard() {
   const router = useRouter();
-
-  const handleLogout = () => {
-    router.push("/login");
-  };
-
+  
+const handleLogout = async () => {
+  try {
+    // 1. مسح الكوكي من السيرفر
+    await fetch("/api/auth/logout", { method: "POST" });
+    
+    // 2. تصفية كاش المتصفح وإعادة التوجيه الإجباري لصفحة الدخول
+    window.location.replace("/login");
+  } catch (error) {
+    console.error("Logout failed", error);
+  }
+};
   return (
     <div style={{ maxWidth: "900px", margin: "40px auto", padding: "20px", fontFamily: "sans-serif" }}>
       {/* الشريط العلوي للوحة التحكم */}

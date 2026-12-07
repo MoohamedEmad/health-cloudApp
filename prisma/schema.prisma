@@ -50,7 +50,8 @@ model Doctor {
   status          String   @default("PENDING")
   notes           String?  @db.Text
   createdAt       DateTime @default(now()) 
-
+  doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
 }
 //جدول الروشتات 
@@ -64,4 +65,15 @@ model Prescription {
   role          String   @default("USER")
   createdAt     DateTime @default(now())
 
+}
+model Patient {
+  id           Int      @id @autoincrement()
+  name         String
+  age          Int
+  gender       String
+  phone        String
+  address      String?
+  appointments Appointment[]
+  createdAt    DateTime @default(now())
+  @@map("patients")
 }
