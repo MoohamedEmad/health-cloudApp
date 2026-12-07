@@ -42,9 +42,22 @@ const handleLogout = async () => {
           <p style={{ color: "#555", fontSize: "14px", lineHeight: "1.5" }}>
             إضافة أطباء جدد، تحديد تخصصاتهم، وعرض قائمة الأطباء المسجلين.
           </p>
-          <Link href="/admin/doctors" style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", backgroundColor: "#00ebbc", color: "white", textDecoration: "none", borderRadius: "4px", fontSize: "14px" }}>
-            فتح قسم الأطباء
-          </Link>
+          <Link 
+  href="/admin/doctors" 
+  style={{
+    display: "inline-block",
+    marginTop: "12px",
+    padding: "8px 16px",
+    backgroundColor: "#00ab89",
+    color: "white",
+    textDecoration: "none",
+    borderRadius: "6px",
+    fontSize: "14px",
+    fontWeight: "bold"
+  }}
+>
+  فتح قسم الأطباء
+</Link>
         </div>
 
         {/* قسم المرضى */}
@@ -53,18 +66,18 @@ const handleLogout = async () => {
           <p style={{ color: "#555", fontSize: "14px", lineHeight: "1.5" }}>
             تسجيل ملفات المرضى الجدد، متابعة بياناتهم، وتحديث سجلاتهم.
           </p>
-          <Link href="/admin/patients" style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", backgroundColor: "#00ebbc", color: "white", textDecoration: "none", borderRadius: "4px", fontSize: "14px" }}>
+          <Link href="/admin/patients" style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", backgroundColor: "#00ab89", color: "white", textDecoration: "none", borderRadius: "4px", fontSize: "14px" }}>
             فتح قسم المرضى
           </Link>
         </div>
 
         {/* قسم المواعيد */}
-        <div style={{ padding: "20px", border: "1px solid #ddd", borderRadius: "6px", backgroundColor: "#ffff" }}>
+        <div style={{ padding: "20px", border: "1px solid #ffff", borderRadius: "6px", backgroundColor: "#ffff" }}>
           <h3 style={{ marginTop: 0 }}>إدارة المواعيد</h3>
           <p style={{ color: "#555", fontSize: "14px", lineHeight: "1.5" }}>
             مراجعة الحجوزات الطبية، تنظيم أوقات العيادات، ومتابعة الحالات.
           </p>
-          <Link href="/admin/appointments" style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", backgroundColor: "#00ebbc", color: "white", textDecoration: "none", borderRadius: "4px", fontSize: "14px" }}>
+          <Link href="/admin/appointments" style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", backgroundColor: "#00ab89", color: "white", textDecoration: "none", borderRadius: "4px", fontSize: "14px" }}>
             فتح قسم المواعيد
           </Link>
         </div>

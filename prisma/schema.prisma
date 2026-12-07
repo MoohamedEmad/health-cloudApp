@@ -6,74 +6,49 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
-// جدول المستخدمين ككل سواء اطباء او مرضى او ادمين
-model User {
-  id         Int      @id @default(autoincrement())
-  name       String
-  email      String   @unique
-  password   String
-  role       String   @default("USER")
-  phone      String?
-  avatar     String?
-  is_active  Boolean  @default(true)
-  created_at DateTime @default(now())
 
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  phone     String?
+  name      String
+  role      String   @default("ADMIN")
+  doctor    Doctor?  
+  createdAt DateTime @default(now())
   @@map("users")
 }
-//  لجعله ياخد نصوص طويلة db textجدول التخصصات تاعت الاطباء ,نستخدم ال 
-model Specialization {
-  id          Int      @id @default(autoincrement())
-  name        String   @unique
-  description String?  @db.Text
-  createdAt   DateTime @default(now()) 
 
-  
-}
-// جدول الدكاترة 
 model Doctor {
-  id               Int      @id @default(autoincrement())
-  userId           Int      @unique @map("user_id")
-  specializationId Int      
-  bio              String?  @db.Text
-  experienceYears  Int      @default(0) 
-  consultationFee  Decimal  @default(0.00)  @db.Decimal(10, 2)
-  createdAt        DateTime @default(now()) 
-
-  
-  }
-  //جدول المواعيد 
-  model Appointment {
-  id              Int      @id @default(autoincrement())
-  patientId       Int   
-  doctorId        Int    
-  appointmentDate DateTime
-  status          String   @default("PENDING")
-  notes           String?  @db.Text
-  createdAt       DateTime @default(now()) 
-  doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
-
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique // ربط مع جدول المستخدمين
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String   
+  appointments   Appointment[]
+  createdAt      DateTime      @default(now())
+  @@map("doctors")
 }
-//جدول الروشتات 
-model Prescription {
-  id            Int      @id @default(autoincrement())
-  appointmentId Int      @unique
-  doctorId      Int      
-  diagnosis     String   @db.Text
-  medications   String   @db.Text
-  instructions  String?  @db.Text
-  role          String   @default("USER")
-  createdAt     DateTime @default(now())
 
-}
 model Patient {
-  id           Int      @id @autoincrement()
+  id           Int           @id @default(autoincrement())
   name         String
   age          Int
   gender       String
   phone        String
   address      String?
-  appointments Appointment[]
-  createdAt    DateTime @default(now())
+  appointments Appointment[] // الربط العكسي المفقود
+  createdAt    DateTime      @default(now())
   @@map("patients")
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  status    String   @default("PENDING")
+  doctorId  Int
+  patientId Int
+  doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@map("appointments")
 }
