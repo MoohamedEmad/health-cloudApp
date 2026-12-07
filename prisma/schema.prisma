@@ -8,16 +8,17 @@ generator client {
 }
 // جدول المستخدمين ككل سواء اطباء او مرضى او ادمين
 model User {
-  id            Int          @id @default(autoincrement())
-  name          String
-  email         String       @unique
-  password      String
-  role          String       @default("USER") // "ADMIN", "DOCTOR", "PATIENT", "USER"
-  phone         String?
-  avatar        String?
-  isActive      Boolean      @default(true) 
-  createdAt     DateTime     @default(now())
-  
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  password   String
+  role       String   @default("USER")
+  phone      String?
+  avatar     String?
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now())
+
+  @@map("users")
 }
 //  لجعله ياخد نصوص طويلة db textجدول التخصصات تاعت الاطباء ,نستخدم ال 
 model Specialization {

@@ -10,12 +10,13 @@ export async function POST(request: Request) {
 
     // البحث عن المستخدم في قاعدة البيانات بناءا على الايميل 
     const user = await prisma.user.findUnique({
-      where: { email },
-    });
-// اذا ما كان الايميل موجود او كان الباسورد تاع الايميل غير مطابق يطبع جملة يوضح الخطا
+  where: { email },
+});
+
+    // اذا ما كان الايميل موجود او كان الباسورد تاع الايميل غير مطابق يطبع جملة يوضح الخطا
     if (!user || user.password !== password) {
       return NextResponse.json(
-        { success: false},
+        { success: false },
         { status: 401 }
       );
     }
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
       },
     });
   } catch (error: any) {
+    console.error("EXACT LOGIN ERROR:", error); // اطبع الخطأ الحقيقي هنا
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }

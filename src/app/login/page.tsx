@@ -22,13 +22,15 @@ export default function LoginPage() {
     //  الذي يرسل النتيجة نجح او فشل كذلك الحالة route تستقبل الرد من ال 
     const data = await res.json();
 
-    if (data.success) {
-      
-      router.push("/");
-    } else {
-      //false في حال كانت النتيجة  
-        setError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
-    }
+if (data.success) {
+  if (data.user?.role === "ADMIN") {
+router.push("/admin");
+  } else {
+    router.push("/");
+  }
+} else {
+  setError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+}
   };
   return (
     <div style={{ width: "350px", margin: "100px auto", padding: "20px", border: "1px solid #ddd" }}>
