@@ -14,7 +14,8 @@ model User {
   phone     String?
   name      String
   role      String   @default("ADMIN")
-  doctor    Doctor?  
+  doctor    Doctor?
+  patient   Patient?
   createdAt DateTime @default(now())
   @@map("users")
 }
@@ -31,6 +32,8 @@ model Doctor {
 
 model Patient {
   id           Int           @id @default(autoincrement())
+  userId       Int?          @unique // ربط مع حساب المريض في جدول المستخدمين
+  user         User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   name         String
   age          Int
   gender       String
@@ -44,11 +47,14 @@ model Patient {
 model Appointment {
   id        Int      @id @default(autoincrement())
   date      DateTime
-  status    String   @default("PENDING")
+  status    String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED
+  diagnosis String?  @db.Text // التشخيص / ملاحظات الطبيب (يعبئها الطبيب بعد الموعد)
   doctorId  Int
   patientId Int
   doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
+  @@index([doctorId, date])
+  @@index([patientId])
   @@map("appointments")
 }
