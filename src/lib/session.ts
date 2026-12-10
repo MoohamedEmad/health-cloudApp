@@ -3,7 +3,6 @@ import { prisma } from "./prisma";
 
 export type Session = { id: number; role: string };
 
-// يقرأ كوكي الجلسة الذي يضعه /api/auth/login
 export async function getSession(): Promise<Session | null> {
   const raw = (await cookies()).get("session_user")?.value;
   if (!raw) return null;
@@ -16,7 +15,6 @@ export async function getSession(): Promise<Session | null> {
   }
 }
 
-// يرجع ملف المريض الخاص بالمستخدم الحالي، أو null إذا لم يكن مريضًا
 export async function getCurrentPatient() {
   const session = await getSession();
   if (!session || session.role !== "PATIENT") return null;

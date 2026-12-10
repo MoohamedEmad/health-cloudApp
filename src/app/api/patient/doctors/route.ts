@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { prisma } from "../../../../lib/prisma";
 import { getSession } from "../../../../lib/session";
 
-// قائمة الأطباء وتخصصاتهم لنموذج الحجز
 export async function GET() {
   const session = await getSession();
   if (!session || session.role !== "PATIENT") return NextResponse.json({ success: false }, { status: 401 });

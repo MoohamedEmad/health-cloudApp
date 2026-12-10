@@ -15,7 +15,6 @@ export async function POST(request: Request) {
 });
 
     // اذا ما كان الايميل موجود او كان الباسورد تاع الايميل غير مطابق يطبع جملة يوضح الخطا
-    // كلمات مرور المرضى والأطباء مشفرة بـ bcrypt؛ ونبقي المقارنة النصية للحسابات القديمة غير المشفرة (مثل الأدمن)
     const isHashed = user?.password.startsWith("$2");
     const passwordOk = user
       ? isHashed

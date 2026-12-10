@@ -32,7 +32,7 @@ model Doctor {
 
 model Patient {
   id           Int           @id @default(autoincrement())
-  userId       Int?          @unique // ربط مع حساب المريض في جدول المستخدمين
+  userId       Int?          @unique
   user         User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   name         String
   age          Int
@@ -47,8 +47,8 @@ model Patient {
 model Appointment {
   id        Int      @id @default(autoincrement())
   date      DateTime
-  status    String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED
-  diagnosis String?  @db.Text // التشخيص / ملاحظات الطبيب (يعبئها الطبيب بعد الموعد)
+  status    String   @default("PENDING")
+  diagnosis String?  @db.Text
   doctorId  Int
   patientId Int
   doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
