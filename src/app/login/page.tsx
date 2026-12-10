@@ -25,6 +25,8 @@ export default function LoginPage() {
 if (data.success) {
   if (data.user?.role === "ADMIN") {
 router.push("/admin");
+  } else if (data.user?.role === "PATIENT") {
+    router.push("/patient");
   } else {
     router.push("/");
   }
@@ -65,6 +67,9 @@ router.push("/admin");
           دخول
         </button>
       </form>
+      <p style={{ textAlign: "center", marginTop: "15px", fontSize: "14px" }}>
+        مريض جديد؟ <a href="/register" style={{ color: "#00ab89" }}>إنشاء حساب</a>
+      </p>
     </div>
   );
 }

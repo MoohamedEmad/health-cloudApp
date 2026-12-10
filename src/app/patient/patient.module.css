@@ -1,0 +1,35 @@
+.page { max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; color: #222; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid #eee; padding-bottom: 14px; margin-bottom: 20px; }
+.top h1 { margin: 0; font-size: 24px; }
+.sub { margin: 4px 0 0; color: #666; font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 14px; text-align: center; }
+.stat b { display: block; font-size: 26px; color: #00ab89; }
+.stat span { font-size: 13px; color: #555; }
+.card { background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
+.card h2 { margin: 0 0 12px; font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.field label { display: block; font-size: 13px; margin-bottom: 4px; color: #555; }
+.field input, .field select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+.btn { padding: 8px 16px; background: #00ab89; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+.logout { padding: 8px 16px; background: #d9534f; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.btn:disabled { opacity: .6; cursor: default; }
+.btnGhost { padding: 8px 16px; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.btnDanger { padding: 5px 10px; background: #d9534f; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.msg { margin-top: 10px; font-size: 14px; }
+.ok { color: #1a7f4b; }
+.err { color: #c0392b; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.table th, .table td { padding: 10px 8px; text-align: right; border-bottom: 1px solid #eee; }
+.table th { background: #fff; color: #666; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+.PENDING { background: #fff3cd; color: #8a6d00; }
+.CONFIRMED { background: #d6eaff; color: #0a58ca; }
+.COMPLETED { background: #d4f4e2; color: #1a7f4b; }
+.CANCELLED { background: #f8d7da; color: #b02a37; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; }
+.diag { margin: 0 0 10px; padding: 10px; background: #fafafa; border-radius: 8px; border-right: 4px solid #00ab89; font-size: 14px; }
+.empty { color: #888; text-align: center; padding: 16px; font-size: 14px; }
+@media (max-width: 600px) { .top h1 { font-size: 18px; } }

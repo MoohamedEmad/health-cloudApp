@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcrypt";
 // CRUDE انشاء الكائن الجاهز لتعامل مع الداتا بيز وعمل 
 const prisma = new PrismaClient();
 
@@ -14,7 +15,13 @@ export async function POST(request: Request) {
 });
 
     // اذا ما كان الايميل موجود او كان الباسورد تاع الايميل غير مطابق يطبع جملة يوضح الخطا
-    if (!user || user.password !== password) {
+    const isHashed = user?.password.startsWith("$2");
+    const passwordOk = user
+      ? isHashed
+        ? await bcrypt.compare(password, user.password)
+        : user.password === password
+      : false;
+    if (!user || !passwordOk) {
       return NextResponse.json(
         { success: false },
         { status: 401 }

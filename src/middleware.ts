@@ -21,8 +21,18 @@ export function middleware(request: NextRequest) {
   }
 
   // نمنع المستخدم من الرجوع الى صفحة تسجيل الدخول بعد دخوله لصفحته عن طريق زر الرجوع في المتصفح
-  if (pathname === "/login" && userRole === "ADMIN") {
+  if ((pathname === "/login" || pathname === "/register") && userRole === "ADMIN") {
     return NextResponse.redirect(new URL("/admin", request.url));
+  }
+  if ((pathname === "/login" || pathname === "/register") && userRole === "PATIENT") {
+    return NextResponse.redirect(new URL("/patient", request.url));
+  }
+
+  if (pathname.startsWith("/patient") && userRole !== "PATIENT") {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+  if (pathname.startsWith("/api/patient") && userRole !== "PATIENT") {
+    return NextResponse.json({ success: false }, { status: 401 });
   }
 
   //يمنعه url اذا حاول شخص الدخول عن طريق لصق المسار في 
@@ -35,5 +45,5 @@ export function middleware(request: NextRequest) {
 
 // تحديد المسارات التي يراقبها الحارس
 export const config = {
-  matcher: ["/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/patient/:path*", "/api/patient/:path*", "/login", "/register"],
 };
