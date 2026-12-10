@@ -119,7 +119,7 @@ export default function PatientPage() {
           <h1>مرحبًا، {profile.name}</h1>
           <p className={s.sub}>بوابة المريض</p>
         </div>
-        <button className={s.btnGhost} onClick={handleLogout}>تسجيل الخروج</button>
+        <button className={s.logout} onClick={handleLogout}>تسجيل الخروج</button>
       </div>
 
       {/* مؤشرات سريعة */}
