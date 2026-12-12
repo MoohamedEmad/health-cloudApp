@@ -19,17 +19,16 @@ export default function LoginPage() {
       body: JSON.stringify({ email, password }),
     });
 
-    //  الذي يرسل النتيجة نجح او فشل كذلك الحالة route تستقبل الرد من ال 
+ 
     const data = await res.json();
 
 if (data.success) {
   if (data.user?.role === "ADMIN") {
 router.push("/admin");
-  } else if (data.user?.role === "PATIENT") {
+  } else if (data.user?.role === "patient") {
     router.push("/patient");
-  } else {
-    router.push("/");
-  }
+  }} else if (data.user?.role === "doctor") {
+    router.push("/doctor");
 } else {
   setError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
 }
@@ -67,9 +66,6 @@ router.push("/admin");
           دخول
         </button>
       </form>
-      <p style={{ textAlign: "center", marginTop: "15px", fontSize: "14px" }}>
-        مريض جديد؟ <a href="/register" style={{ color: "#00ab89" }}>إنشاء حساب</a>
-      </p>
     </div>
   );
 }

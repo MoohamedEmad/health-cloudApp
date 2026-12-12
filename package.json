@@ -13,12 +13,14 @@
     "bcrypt": "^6.0.0",
     "mongoose": "^8.24.12",
     "next": "latest",
+    "nodemailer": "^10.6.5",
     "react": "latest",
     "react-dom": "latest"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/node": "latest",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "prisma": "^5.22.0",

@@ -17,8 +17,16 @@ export async function getSession(): Promise<Session | null> {
 
 export async function getCurrentPatient() {
   const session = await getSession();
-  if (!session || session.role !== "PATIENT") return null;
+  if (!session || session.role !== "patient") return null;
   return prisma.patient.findUnique({
+    where: { userId: session.id },
+    include: { user: { select: { email: true, name: true, phone: true } } },
+  });
+}
+export async function getCurrentDoctor() {
+  const session = await getSession();
+  if (!session || session.role !== "doctor") return null;
+  return prisma.doctor.findUnique({
     where: { userId: session.id },
     include: { user: { select: { email: true, name: true, phone: true } } },
   });

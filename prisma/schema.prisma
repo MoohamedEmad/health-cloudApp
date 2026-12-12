@@ -17,30 +17,31 @@ model User {
   doctor    Doctor?
   patient   Patient?
   createdAt DateTime @default(now())
+
   @@map("users")
 }
 
 model Doctor {
-  id             Int      @id @default(autoincrement())
-  userId         Int      @unique // ربط مع جدول المستخدمين
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  specialization String   
+  id             Int           @id @default(autoincrement())
+  userId         Int           @unique // ربط مع جدول المستخدمين
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String
   appointments   Appointment[]
   createdAt      DateTime      @default(now())
+
   @@map("doctors")
 }
-
 model Patient {
   id           Int           @id @default(autoincrement())
-  userId       Int?          @unique
-  user         User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name         String
+  userId       Int           @unique
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   age          Int
   gender       String
   phone        String
   address      String?
-  appointments Appointment[] // الربط العكسي المفقود
+  appointments Appointment[]
   createdAt    DateTime      @default(now())
+
   @@map("patients")
 }
 
@@ -54,6 +55,7 @@ model Appointment {
   doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
+
   @@index([doctorId, date])
   @@index([patientId])
   @@map("appointments")

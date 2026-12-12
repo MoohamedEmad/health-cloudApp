@@ -4,12 +4,12 @@ import bcrypt from "bcrypt";
 
 const prisma = new PrismaClient();
 
-// دالة نجيب كل  الدكاترة 
+//   دالة نجيب كل  الدكاترة عشان نعرضهم فيصفحة الدكتور  
 export async function GET() {
   try {
     const doctors = await prisma.doctor.findMany({
       include: {
-        user: true, // هذه هي الـ Join: ادمج لي بيانات جدول المستخدمين المرتبط بهذا الطبيب
+        user: true, //  Join
       },
       orderBy: { id: "desc" },
     });
@@ -25,11 +25,26 @@ export async function POST(request: Request) {
     //نمسك البيانات المرسلة الي قام المستخدم بادخالها في النموذج 
     const body = await request.json();
     const { name, specialization, email, phone } = body;
+    // نخلي الاليميل والاسم ضروري
+        if (!name || !email) {
+      return NextResponse.json(
+        { success: false, error: "الاسم والبريد الإلكتروني مطلوبان" },
+        { status: 400 }
+      );
+    }
+    //اذا كان الايميل موجود انخليه يرفض الاضافة 
+        const existingUser = await prisma.user.findUnique({ where: { email } });
+        if (existingUser) {
+          return NextResponse.json(
+            { success: false, error: "البريد الإلكتروني مسجل مسبقاً" },
+            { status: 409 }
+          );
+        }
     const defaultPassword = "123456"; 
     //تشفير الباسورد الافتراضي بدل تخزينه كنص 
     const hashedPassword = await bcrypt.hash(defaultPassword, 10);
-// اول شئ نخزن البيانات كمستخدم 
-    // 2. إنشاء المستخدم في جدول users أولاً
+// بلاول بنخزن البيانات كمستخدم 
+    
     const newUser = await prisma.user.create({
       data: {
         name,
@@ -39,8 +54,7 @@ export async function POST(request: Request) {
         role: "doctor",
       },
     });
-
-    // 3. إنشاء سجل الطبيب وربطه بـ userId وتخزين التخصص
+//بنخزن التخصص في حدول الدكتور 
     const newDoctor = await prisma.doctor.create({
       data: {
         userId: newUser.id,
@@ -54,25 +68,39 @@ return NextResponse.json({ success: true, data: { ...newDoctor, name, email, pho
   return NextResponse.json({ success: false, error: error.message }, { status: 500 });
 }
 }
-
-//حذف دكتور من خلال الاي دي تاعه 
 export async function DELETE(request: Request) {
   try {
-    //نمسك الاي دي من الرابط الي ارسله المستخدم للمتصفح
-    const { searchParams } = new URL(request.url);
-    const id = searchParams.get("id");
+    const { searchParams } = new URL(request.url);//تاعت الدكتورpage نمسك الاي دي من الراب المرسل في دالة الحذف في 
+    const id = Number(searchParams.get("id"));
 
     if (!id) {
-      return NextResponse.json({ success: false, message: "معرّف الطبيب مطلوب" }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "معرّف الطبيب مطلوب" },
+        { status: 400 }
+      );
     }
-
-    await prisma.doctor.delete({
-      where: { id: Number(id) },
+//اذا موجود الاي دي بالرابط نفحص هل العنصر موجود في قاعدة البيانات اول 
+    const doctor = await prisma.doctor.findUnique({
+      where: { id },
     });
 
-    return NextResponse.json({ success: true, message: "تم حذف الطبيب بنجاح" });
+    if (!doctor) {
+      return NextResponse.json(
+        { success: false, error: "الطبيب غير موجود" },
+        { status: 404 }
+      );
+    }
+// نحذف العنصر من الجدول اليوزر 
+    await prisma.user.delete({
+      where: { id: doctor.userId },
+    });
+
+    return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    console.error("DELETE DOCTORS ERROR:", error);
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 }
+    );
   }
 }
-

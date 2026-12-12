@@ -24,17 +24,22 @@ export function middleware(request: NextRequest) {
   if ((pathname === "/login" || pathname === "/register") && userRole === "ADMIN") {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
-  if ((pathname === "/login" || pathname === "/register") && userRole === "PATIENT") {
+  if ((pathname === "/login" || pathname === "/register") && userRole === "patient") {
     return NextResponse.redirect(new URL("/patient", request.url));
   }
 
-  if (pathname.startsWith("/patient") && userRole !== "PATIENT") {
+  if (pathname.startsWith("/patient") && userRole !== "patient") {
     return NextResponse.redirect(new URL("/login", request.url));
   }
-  if (pathname.startsWith("/api/patient") && userRole !== "PATIENT") {
+  if (pathname.startsWith("/api/patient") && userRole !== "patient") {
     return NextResponse.json({ success: false }, { status: 401 });
   }
-
+  if ((pathname === "/login" || pathname === "/register") && userRole === "doctor") {
+  return NextResponse.redirect(new URL("/doctor", request.url));
+}
+if (pathname.startsWith("/doctor") && userRole !== "doctor") {
+  return NextResponse.redirect(new URL("/login", request.url));
+}
   //يمنعه url اذا حاول شخص الدخول عن طريق لصق المسار في 
   if (pathname.startsWith("/admin") && userRole !== "ADMIN") {
     return NextResponse.redirect(new URL("/login", request.url));
