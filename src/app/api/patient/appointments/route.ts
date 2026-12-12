@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "../../../../lib/prisma";
 import { getCurrentPatient } from "../../../../lib/session";
 
+// مواعيد المريض الحالي فقط. فلترة: ?status= & ?from= & ?to= & ?q= ، وترتيب ?sort=asc|desc ، وتصفح ?page= & ?pageSize=
 export async function GET(request: Request) {
   const patient = await getCurrentPatient();
   if (!patient) return NextResponse.json({ success: false }, { status: 401 });
@@ -55,6 +56,7 @@ export async function GET(request: Request) {
   });
 }
 
+// حجز موعد جديد
 export async function POST(request: Request) {
   const patient = await getCurrentPatient();
   if (!patient) return NextResponse.json({ success: false }, { status: 401 });
@@ -72,6 +74,7 @@ export async function POST(request: Request) {
     const doctor = await prisma.doctor.findUnique({ where: { id: Number(doctorId) } });
     if (!doctor) return NextResponse.json({ success: false, message: "الطبيب غير موجود" }, { status: 404 });
 
+    // منع حجز نفس الطبيب في نفس الوقت (خانة 30 دقيقة)
     const slot = 30 * 60 * 1000;
     const clash = await prisma.appointment.findFirst({
       where: {
@@ -94,6 +97,7 @@ export async function POST(request: Request) {
   }
 }
 
+// إلغاء موعد: PATCH ?id=
 export async function PATCH(request: Request) {
   const patient = await getCurrentPatient();
   if (!patient) return NextResponse.json({ success: false }, { status: 401 });

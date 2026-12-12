@@ -21,6 +21,7 @@ export default function PatientPage() {
   const [appts, setAppts] = useState<Appt[]>([]);
   const [total, setTotal] = useState(0);
 
+  // فلاتر جدول المواعيد
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
@@ -28,12 +29,14 @@ export default function PatientPage() {
   const [sort, setSort] = useState<"asc" | "desc">("desc");
   const [page, setPage] = useState(1);
 
+  // الحجز
   const [spec, setSpec] = useState("");
   const [doctorId, setDoctorId] = useState("");
   const [when, setWhen] = useState("");
   const [bookMsg, setBookMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [booking, setBooking] = useState(false);
 
+  // تعديل الملف الشخصي
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", age: "", gender: "MALE", address: "" });
   const [profMsg, setProfMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -119,6 +122,7 @@ export default function PatientPage() {
         <button className={s.logout} onClick={handleLogout}>تسجيل الخروج</button>
       </div>
 
+      {/* مؤشرات سريعة */}
       <div className={s.stats}>
         <div className={s.stat}><b>{profile.stats.upcoming}</b><span>مواعيد قادمة</span></div>
         <div className={s.stat}><b>{profile.stats.completed}</b><span>مواعيد مكتملة</span></div>
@@ -129,6 +133,7 @@ export default function PatientPage() {
         </div>
       </div>
 
+      {/* بيانات المريض */}
       <div className={s.card}>
         <h2>بياناتي</h2>
         {!editing ? (
@@ -164,6 +169,7 @@ export default function PatientPage() {
         {profMsg && <div className={`${s.msg} ${profMsg.ok ? s.ok : s.err}`}>{profMsg.text}</div>}
       </div>
 
+      {/* حجز موعد */}
       <div className={s.card}>
         <h2>حجز موعد جديد</h2>
         <form onSubmit={handleBook}>
@@ -186,6 +192,7 @@ export default function PatientPage() {
         </form>
       </div>
 
+      {/* جدول المواعيد */}
       <div className={s.card}>
         <h2>مواعيدي</h2>
         <div className={s.filters}>
@@ -224,6 +231,7 @@ export default function PatientPage() {
         </div>
       </div>
 
+      {/* التشخيص */}
       <div className={s.card}>
         <h2>التشخيص والسجل الطبي</h2>
         {diagnosed.length === 0 && <p className={s.empty}>لا توجد تشخيصات مسجلة بعد</p>}

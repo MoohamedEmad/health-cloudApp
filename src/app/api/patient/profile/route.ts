@@ -35,6 +35,7 @@ export async function GET() {
   });
 }
 
+// تعديل الملف الشخصي (الاسم، الهاتف، العمر، الجنس، العنوان)
 export async function PUT(request: Request) {
   const patient = await getCurrentPatient();
   if (!patient) return NextResponse.json({ success: false }, { status: 401 });

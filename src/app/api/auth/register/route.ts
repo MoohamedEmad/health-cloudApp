@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import { prisma } from "../../../../lib/prisma";
 
+// تسجيل مريض جديد: ينشئ User (role=PATIENT) ثم Patient مرتبط به عبر userId
 export async function POST(request: Request) {
   try {
     const { name, email, password, phone, age, gender, address } = await request.json();

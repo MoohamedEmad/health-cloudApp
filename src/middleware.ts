@@ -28,6 +28,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/patient", request.url));
   }
 
+  // صفحات المريض وواجهاتها للمريض فقط
   if (pathname.startsWith("/patient") && userRole !== "PATIENT") {
     return NextResponse.redirect(new URL("/login", request.url));
   }
