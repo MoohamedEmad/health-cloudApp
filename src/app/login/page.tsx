@@ -21,21 +21,21 @@ export default function LoginPage() {
 
  
     const data = await res.json();
-
 if (data.success) {
   if (data.user?.role === "ADMIN") {
-router.push("/admin");
+    router.push("/admin");
   } else if (data.user?.role === "patient") {
     router.push("/patient");
-  }} else if (data.user?.role === "doctor") {
+  } else if (data.user?.role === "doctor") {
     router.push("/doctor");
+  }
 } else {
   setError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
 }
   };
   return (
     <div style={{ width: "350px", margin: "100px auto", padding: "20px", border: "1px solid #ddd" }}>
-      <h2 style={{ textAlign: "center", marginBottom: "20px" }}>تسجيل الدخول</h2>
+      <h2 translate="no" style={{ textAlign: "center", marginBottom: "20px" }}>تسجيل الدخول</h2>
 {/* في حال كان في رسالة بمتغير اليرور يطبعها مع التنسيقات فقط */}
       {error && <div style={{ color: "red", marginBottom: "15px", fontSize: "14px" }}>{error}</div>}
 {/*handelLoginعند اضغط على تسجيل باستدعي الدالة */}      
