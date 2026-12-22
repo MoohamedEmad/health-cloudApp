@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function DoctorPage() {
   const router = useRouter();
 
-  // 1. اول شي بنحط قيم ثابتة، عشان السيرفر والمتصفح يرسمو نفس الشي
-  const [name, setName] = useState("دكتور تجريبي");
+ const [name, setName] = useState("دكتور تجريبي");
   const [email, setEmail] = useState("doctor@test.com");
   const [spec, setSpec] = useState("General Medicine");
   const [loaded, setLoaded] = useState(false);
@@ -20,14 +20,12 @@ export default function DoctorPage() {
   };
   loadData();
 }, []);
-  // 3. زر الخروج - نفس اللي في الادمن
+
   function logout() {
     localStorage.clear();
     router.push("/");
   }
 
-  // 4. لحد ما تتحمل البيانات، بنعرض "جاري التحميل"
-  // هاد بيمنع خطأ الـ Hydration
   if (!loaded) {
     return <p style={{ textAlign: "center", padding: 40, direction: "rtl" }}>جاري التحميل...</p>;
   }
@@ -69,7 +67,12 @@ export default function DoctorPage() {
             <span style={{ fontSize: 13, fontWeight: 800, color: "#0f172a" }}>مكتملة</span>
           </div>
         </div>
-
+<Link
+  href="/doctor/drugs"
+  style={{ display: "block", background: "#0d9488", color: "white", textAlign: "center", padding: 14, borderRadius: 16, fontWeight: 900, fontSize: 16, textDecoration: "none" }}
+>
+  💊 البحث عن دواء
+</Link>
         <div style={box}>
           <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 900, color: "#0f172a" }}>👤 بيانات الطبيب</h3>
           <div style={row}><span style={{ fontWeight: 800, color: "#0f172a", fontSize: 15 }}>الاسم</span><b style={{ color: "#0f172a", fontSize: 15 }}>{name}</b></div>
@@ -94,6 +97,7 @@ export default function DoctorPage() {
       <div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 480, background: "white", borderTop: "1px solid #e2e8f0", display: "flex", justifyContent: "space-around", padding: "12px 0", zIndex: 10 }}>
         <span style={{ color: "#0d9488", fontWeight: 900, fontSize: 14 }}>🏠 الرئيسية</span>
         <span style={{ color: "#0f172a", fontWeight: 700, fontSize: 14 }}>📅 مواعيدي</span>
+        <Link href="/doctor/drugs" style={{ color: "#0f172a", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>💊 الأدوية</Link>
         <span style={{ color: "#0f172a", fontWeight: 700, fontSize: 14 }}>👤 حسابي</span>
       </div>
     </div>
