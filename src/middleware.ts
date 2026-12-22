@@ -40,9 +40,14 @@ export function middleware(request: NextRequest) {
 if (pathname.startsWith("/doctor") && userRole !== "doctor") {
   return NextResponse.redirect(new URL("/login", request.url));
 }
-  //يمنعه url اذا حاول شخص الدخول عن طريق لصق المسار في 
+   //يمنعه url اذا حاول شخص الدخول عن طريق لصق المسار في 
   if (pathname.startsWith("/admin") && userRole !== "ADMIN") {
     return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  // حماية بيانات المدير
+  if (pathname.startsWith("/api/admin") && userRole !== "ADMIN") {
+    return NextResponse.json({ success: false, error: "يجب تسجيل الدخول كمدير" }, { status: 401 });
   }
 
   return NextResponse.next();
@@ -50,5 +55,5 @@ if (pathname.startsWith("/doctor") && userRole !== "doctor") {
 
 // تحديد المسارات التي يراقبها الحارس
 export const config = {
-  matcher: ["/admin/:path*", "/patient/:path*", "/api/patient/:path*", "/login", "/register"],
+  matcher: ["/api/admin/:path*", "/doctor/:path*", "/admin/:path*", "/patient/:path*", "/api/patient/:path*", "/login", "/register"],
 };

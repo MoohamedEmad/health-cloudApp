@@ -1,22 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 
 export default function AdminDashboard() {
-  const router = useRouter();
-  
-const handleLogout = async () => {
-  try {
-    // 1. مسح الكوكي من السيرفر
-    await fetch("/api/auth/logout", { method: "POST" });
     
-    // 2. تصفية كاش المتصفح وإعادة التوجيه الإجباري لصفحة الدخول
-    window.location.replace("/login");
-  } catch (error) {
-    console.error("Logout failed", error);
-  }
-};
+
   return (
     <div style={{ maxWidth: "900px", width: "100%", boxSizing: "border-box", overflowX: "clip", margin: "24px auto", padding: "16px", fontFamily: "sans-serif" }}>
       {/* الشريط العلوي للوحة التحكم */}
@@ -25,12 +14,7 @@ const handleLogout = async () => {
           <h1 style={{ margin: 0, fontSize: "24px" }}>لوحة تحكم المسؤول (Admin)</h1>
           <p style={{ margin: "5px 0 0", color: "#666", fontSize: "14px" }}>إدارة النظام الطبي، الأطباء، والمرضى</p>
         </div>
-        <button 
-          onClick={handleLogout}
-          style={{ padding: "8px 16px", backgroundColor: "#d9534f", color: "white", border: "none", borderRadius: "4px", cursor: "pointer", flexShrink: 0 }}
-        >
-          تسجيل الخروج
-        </button>
+       
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", width: "100%", boxSizing: "border-box" }}>
