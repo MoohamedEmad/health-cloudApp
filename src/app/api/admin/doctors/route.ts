@@ -9,12 +9,14 @@ export async function GET() {
   try {
     const doctors = await prisma.doctor.findMany({
       include: {
-        user: true, //  Join
+        user: { select: { name: true, email: true, phone: true } }, 
       },
       orderBy: { id: "desc" },
     });
 
-    return NextResponse.json({ success: true, data: doctors });
+
+const data = doctors.map((doctor) => ({ ...doctor, ...doctor.user, id: doctor.id }));
+return NextResponse.json({ success: true, data });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }

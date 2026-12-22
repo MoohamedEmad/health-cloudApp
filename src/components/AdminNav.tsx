@@ -7,10 +7,10 @@ const sections = [
   { href: "/admin/doctors", label: "الأطباء" },
   { href: "/admin/patients", label: "المرضى" },
   { href: "/admin/appointment", label: "المواعيد" },
-  { href: "/admin/import", label: "استيراد مرضى" },
   { href: "/admin/audit", label: "سجل الأحداث" },
   { href: "/admin/settings", label: "الإعدادات" },
 ];
+
 
 export default function AdminNav() {
   const pathname = usePathname();

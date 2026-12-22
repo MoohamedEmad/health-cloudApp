@@ -1,6 +1,5 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import Pagination from "../../../components/Pagination";
 
 const PAGE_SIZE = 5;
@@ -9,6 +8,8 @@ export default function AdminDashboardPage() {
   const [totalAppointments, setTotalAppointments] = useState(0);
   const [appointments, setAppointments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [pendingCount, setPendingCount] = useState(0);
+  const [message, setMessage] = useState("");
   const [page, setPage] = useState(1);
 
   const paginatedAppointments = appointments.slice(
@@ -16,18 +17,40 @@ export default function AdminDashboardPage() {
     page * PAGE_SIZE
   );
 
-  // الي في الروت تاع الابوينتمينت والي بيحيب اخر خمس مرضى والتوتالgetبنفذ دالة
+  // بنجيب اخر خمس مواعيد والتوتال وعدد المعلقة
+  const loadAppointments = async () => {
+    try {
+      const res = await fetch("/api/admin/appointment");
+      const data = await res.json();
+      if (data.success) {
+        setTotalAppointments(data.data.totalAppointments);
+        setPendingCount(data.data.pendingCount);
+        setAppointments(data.data.recentAppointments);
+      } else setMessage("تعذر تحميل المواعيد");
+    } catch {
+      setMessage("حدث خطأ أثناء الاتصال بالسيرفر");
+    }
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    fetch("/api/admin/appointment")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success) {
-          setTotalAppointments(data.data.totalAppointments);
-          setAppointments(data.data.recentAppointments);
-        }
-        setIsLoading(false);
-      });
+    loadAppointments();
   }, []);
+
+  // تأكيد كل المواعيد المعلقة مرة واحدة
+  const handleConfirmAll = async () => {
+    if (!window.confirm(`هل تريد تأكيد ${pendingCount} موعد؟`)) return;
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/admin/appointment", { method: "PATCH" });
+      const data = await res.json();
+      setMessage(data.success ? `تم تأكيد ${data.count} موعد` : data.error);
+      await loadAppointments();
+    } catch {
+      setMessage("حدث خطأ أثناء الاتصال بالسيرفر");
+      setIsLoading(false);
+    }
+  };
 
   const renderStatus = (status: string) => {
     switch (status?.toLowerCase()) {
@@ -35,6 +58,8 @@ export default function AdminDashboardPage() {
         return <span style={{ color: "#1a61fa", fontWeight: "bold" }}>مؤكدة</span>;
       case "completed":
         return <span style={{ color: "#16a34a", fontWeight: "bold" }}>مكتملة</span>;
+      case "cancelled":
+        return <span style={{ color: "#dc2626", fontWeight: "bold" }}>ملغاة</span>;
       case "pending":
       default:
         return <span style={{ color: "#e3ed29", fontWeight: "bold" }}>قيد الانتظار</span>;
@@ -64,6 +89,25 @@ export default function AdminDashboardPage() {
         </h2>
         <p style={{ margin: "6px 0 0" }}>إجمالي المواعيد</p>
       </div>
+
+      <button
+        type="button"
+        onClick={handleConfirmAll}
+        disabled={isLoading || pendingCount === 0}
+        style={{
+          padding: "10px 18px",
+          backgroundColor: isLoading || pendingCount === 0 ? "#9ca3af" : "#16a34a",
+          color: "white",
+          border: "none",
+          borderRadius: "6px",
+          fontSize: "14px",
+          marginBottom: "16px",
+          cursor: "pointer",
+        }}
+      >
+        تأكيد كل المواعيد المعلقة ({pendingCount})
+      </button>
+      {message && <p style={{ fontWeight: "bold" }}>{message}</p>}
 
       <div style={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", border: "1px solid #e5e7eb", width: "100%", boxSizing: "border-box" }}>
         <h2 style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "12px" }}>

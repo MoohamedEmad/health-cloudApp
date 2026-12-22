@@ -1,11 +1,5 @@
-import connectMongo from "./mongodb";
-import AuditLog from "../models/AuditLog";
+import { auditService } from "./container";
 
-export async function logEvent(userId: number, action: string, details: string) {
-  try {
-    await connectMongo();
-    await new AuditLog({ userId, action, details }).save();
-  } catch (error) {
-    console.error("AUDIT ERROR:", error);
-  }
+export function logEvent(userId: number, action: string, details: string) {
+  return auditService.log(userId, action, details);
 }

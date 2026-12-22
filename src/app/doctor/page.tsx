@@ -21,10 +21,15 @@ export default function DoctorPage() {
   loadData();
 }, []);
 
-  function logout() {
+  async function logout() {
+  try {
+    await fetch("/api/auth/logout", { method: "POST" });
     localStorage.clear();
-    router.push("/");
+    router.push("/login")
+  } catch {
+    alert("تعذر تسجيل الخروج، حاول مرة أخرى");
   }
+}
 
   if (!loaded) {
     return <p style={{ textAlign: "center", padding: 40, direction: "rtl" }}>جاري التحميل...</p>;

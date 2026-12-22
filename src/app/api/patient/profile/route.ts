@@ -24,11 +24,11 @@ export async function GET() {
     success: true,
     data: {
       id: patient.id,
-      name: patient.name,
+      name: patient.user.name,
       email: patient.user?.email,
       phone: patient.phone,
       age: patient.age,
-      gender: patient.gender,
+      gender: ["MALE", "ذكر"].includes(patient.gender) ? "MALE" : "FEMALE",
       address: patient.address,
       stats: { upcoming, completed, total, lastMedicalUpdate: lastRecord?.date ?? null },
     },
@@ -49,7 +49,7 @@ export async function PUT(request: Request) {
     await prisma.$transaction([
       prisma.patient.update({
         where: { id: patient.id },
-        data: { name: name.trim(), phone: phone.trim(), age: ageNum, gender, address: address?.trim() || null },
+        data: { phone: phone.trim(), age: ageNum, gender: gender === "MALE" ? "ذكر" : "أنثى", address: address?.trim() || null },
       }),
       prisma.user.update({ where: { id: patient.userId! }, data: { name: name.trim(), phone: phone.trim() } }),
     ]);
