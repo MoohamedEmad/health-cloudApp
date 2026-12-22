@@ -4,7 +4,8 @@ import { getSession } from "../../../../lib/session";
 
 export async function GET() {
   const session = await getSession();
-  if (!session || session.role !== "PATIENT") return NextResponse.json({ success: false }, { status: 401 });
+  if (!session || session.role !== "patient")
+     return NextResponse.json({ success: false }, { status: 401 });
 
   const doctors = await prisma.doctor.findMany({
     include: { user: { select: { name: true } } },
