@@ -15,3 +15,5 @@ const AuditLogSchema = new Schema<IAuditLog>({
 });
 
 export default mongoose.models.AuditLog || mongoose.model<IAuditLog>("AuditLog", AuditLogSchema);
+
+

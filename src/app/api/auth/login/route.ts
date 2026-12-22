@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
+import { logEvent } from "../../../../lib/audit";
 // CRUDE انشاء الكائن الجاهز لتعامل مع الداتا بيز وعمل 
 const prisma = new PrismaClient();
 
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
     }
 
     // اذا نجح تسجيل الدخول يرجع بيانات المستخدم الي دخل ايميله مع الدور تاعه
+    await logEvent(user.id, "LOGIN", `تسجيل دخول: ${user.email}`);
     const response = NextResponse.json({
       success: true,
         user: {
