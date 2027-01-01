@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import net from "net";
 import { getSession } from "../../../../lib/session";
 import { logEvent } from "../../../../lib/audit";
 
 const API_URL = "https://api.fda.gov/drug/label.json";
+net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 // النصوص الراجعة طويلة، فبناخذ اول 600 حرف
 const short = (value?: string[]) => (value?.[0] ? value[0].slice(0, 600) : null);
