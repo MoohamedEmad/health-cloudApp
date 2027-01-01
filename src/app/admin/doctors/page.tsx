@@ -43,6 +43,7 @@ export default function DoctorsAdminPage() {
     });
     // عندما ينفذ الاي باي يرجع الحالة اذا نجاح او فشل مع البيانات المضافة 
     const data = await res.json();
+    if (!data.success) alert(data.error || "تعذرت الإضافة");
     //  الي تعرض الدكاترة في الجدولبنضيف لى الجدول العنصر لججيدي التي تم اضافتها يعني  doctors اذا  الحال نجاح نضيفه على مصفوفة ال 
     if (data.success) {
       setDoctors([data.data, ...doctors]);
