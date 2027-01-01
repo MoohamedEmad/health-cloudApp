@@ -4,6 +4,8 @@ import { getSession } from "../../../../lib/session";
 import { logEvent } from "../../../../lib/audit";
 
 const API_URL = "https://api.fda.gov/drug/label.json";
+
+// الافتراضي ربع ثانية لكل محاولة اتصال، وهذا قليل على الانترنت البطيء
 net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 // النصوص الراجعة طويلة، فبناخذ اول 600 حرف

@@ -96,7 +96,8 @@ export async function POST(request: Request) {
         },
       });
 
-      transporter
+      // بنستنى الارسال، لانه الاستضافة بتوقف الطلب بعد الرد
+      await transporter
         .sendMail({
           from: `"نظام العيادة" <${process.env.EMAIL_USER}>`,
           to: email,

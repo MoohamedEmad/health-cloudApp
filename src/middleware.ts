@@ -1,24 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { verifyToken } from "./lib/token";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
     //نستقبل الكوكيز الي فيها بيانات الجلسة والي هوا الاي دي والدور تاع المستخدم
   
   const sessionCookie = request.cookies.get("session_user")?.value;
   //ونخزن المسار الي بدو يدخله المستخدم
   const { pathname } = request.nextUrl;
 
-  let userRole = null;
-  if (sessionCookie) {
-    try {
-        //لتعامل معهjsonبدنا نحول الكوكي بدل نص الى
-      const parsed = JSON.parse(sessionCookie);  
-      //userRoleنمسك الدور ونحطه في المتغير
-      userRole = parsed.role; 
-    } catch {
-      userRole = null;
-    }
-  }
+  // بنتأكد انه الكوكي موقّع من السيرفر وما حد عدل عليه
+  const session = await verifyToken(sessionCookie);
+  const userRole = session?.role ?? null;
 
   // نمنع المستخدم من الرجوع الى صفحة تسجيل الدخول بعد دخوله لصفحته عن طريق زر الرجوع في المتصفح
   if (pathname === "/login" && userRole === "ADMIN") {

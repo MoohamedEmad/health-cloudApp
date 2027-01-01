@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
 import { logEvent } from "../../../../lib/audit";
+import { createToken } from "../../../../lib/token";
 // CRUDE انشاء الكائن الجاهز لتعامل مع الداتا بيز وعمل 
 const prisma = new PrismaClient();
 
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
    //CSRF
     response.cookies.set(
       "session_user",
-      JSON.stringify({ id: user.id, role: user.role }),
+      await createToken({ id: user.id, role: user.role }),
       {
         httpOnly: true,// بنمنع الحقن عن طريق كود جافا سكريبت
         secure: process.env.NODE_ENV === "production",
