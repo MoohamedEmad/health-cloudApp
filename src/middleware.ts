@@ -21,10 +21,10 @@ export function middleware(request: NextRequest) {
   }
 
   // نمنع المستخدم من الرجوع الى صفحة تسجيل الدخول بعد دخوله لصفحته عن طريق زر الرجوع في المتصفح
-  if ((pathname === "/login" || pathname === "/register") && userRole === "ADMIN") {
+  if (pathname === "/login" && userRole === "ADMIN") {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
-  if ((pathname === "/login" || pathname === "/register") && userRole === "patient") {
+  if (pathname === "/login" && userRole === "patient") {
     return NextResponse.redirect(new URL("/patient", request.url));
   }
 
@@ -34,7 +34,7 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith("/api/patient") && userRole !== "patient") {
     return NextResponse.json({ success: false }, { status: 401 });
   }
-  if ((pathname === "/login" || pathname === "/register") && userRole === "doctor") {
+  if (pathname === "/login" && userRole === "doctor") {
   return NextResponse.redirect(new URL("/doctor", request.url));
 }
 if (pathname.startsWith("/doctor") && userRole !== "doctor") {
@@ -55,5 +55,5 @@ if (pathname.startsWith("/doctor") && userRole !== "doctor") {
 
 // تحديد المسارات التي يراقبها الحارس
 export const config = {
-  matcher: ["/api/admin/:path*", "/doctor/:path*", "/admin/:path*", "/patient/:path*", "/api/patient/:path*", "/login", "/register"],
+  matcher: ["/api/admin/:path*", "/doctor/:path*", "/admin/:path*", "/patient/:path*", "/api/patient/:path*", "/login"],
 };
